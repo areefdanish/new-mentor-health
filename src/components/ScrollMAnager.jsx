@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
-const ScrollManager = () => {
+const ScrollMAnager = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -14,4 +14,4 @@ const ScrollManager = () => {
   return null;
 };
 
-export default ScrollManager;
+export default ScrollMAnager;

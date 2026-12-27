@@ -1,5 +1,5 @@
 import { Routes, Route, useLocation } from 'react-router-dom';
-import ScrollManager from './components/ScrollManager';
+import ScrollMAnager from './components/ScrollMAnager';
 import Home from './pages/Home';
 import InsuranceRails from './pages/InsuranceRails';
 import Solution from './pages/Solution';
