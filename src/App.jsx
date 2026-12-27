@@ -19,12 +19,13 @@ import Culture from './pages/Culture';
 import About from './pages/About';
 import GetInTouchSection from './pages/GetInTouchSection';
 
+
 const App = () => {
   const location = useLocation();
 
   return (
     <>
-      <ScrollManager />
+      <ScrollManager/>
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<Home />} />
         <Route path="/InsuranceRails" element={<InsuranceRails />} />
