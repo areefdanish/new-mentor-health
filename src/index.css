@@ -281,6 +281,13 @@ main {
   background: rgba(255, 255, 255, .07);
   color: var(--white);
 }
+li:hover>.menu,
+li:focus-within>.menu,
+li.open>.menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
 
 .menu {
   position: absolute;
@@ -4691,4 +4698,18 @@ main,
     font-size: 9px;
     letter-spacing: 0.1em;
   }
+}
+@media (min-width: 1081px) {
+  li:hover>.menu,
+  li:focus-within>.menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+li.open>.menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
 }

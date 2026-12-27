@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import * as THREE from 'three';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -6,7 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const railsData = [
-  { id: 1, title: 'INSURANCE RAIL', link: '/rail-insurance' },
+  { id: 1, title: 'INSURANCE RAIL', link: '/InsuranceRails' },
   { id: 2, title: 'WALLET BASED POOL', link: '/rail-wallet-pool' },
   { id: 3, title: 'REIMBURSEMENT RAIL', link: '/rail-reimbursement' },
   { id: 4, title: 'ZERO BUDGET ACCESS', link: '/rail-zero-budget' },
@@ -14,7 +15,7 @@ const railsData = [
   { id: 6, title: 'WELLNESS AND PREVENTION', link: '/rail-wellness' },
 ];
 
-const SixRailsSection = () => {
+const TheSixRails = () => {
   const sectionRef = useRef(null);
   const stageRef = useRef(null);
   const canvasRef = useRef(null);
@@ -218,7 +219,6 @@ const SixRailsSection = () => {
       renderer.setSize(w, h);
 
       if (isMobile) {
-        // Mobile par rings ko stage ke upar wale hissay mein rakhein taake neeche pills saaf dikhein
         mainGroup.position.set(0, 1.35, 0);
       } else {
         mainGroup.position.set(0.5, -0.1, 0);
@@ -227,12 +227,10 @@ const SixRailsSection = () => {
     onResize();
     window.addEventListener('resize', onResize);
 
-    // Desktop par poora section pin hoga, Mobile par text ke baad sirf 3D stage pin hogi
-    let scrollPin = null;
-    const timer = setTimeout(() => {
+    const ctx = gsap.context(() => {
       const isMobile = window.innerWidth < 900;
 
-      scrollPin = ScrollTrigger.create({
+      ScrollTrigger.create({
         trigger: isMobile ? stage : section,
         start: 'top top',
         end: isMobile ? '+=2600' : '+=3400',
@@ -260,7 +258,6 @@ const SixRailsSection = () => {
             rightList.style.opacity = labelOpacity;
           }
 
-          // Mobile par pills ek-ek karke (one by one) reveal hongi
           for (let c = 0; c < cardList.length; c++) {
             if (c === activeCardIndex) {
               cardList[c].classList.add('active');
@@ -278,8 +275,7 @@ const SixRailsSection = () => {
           }
         },
       });
-      ScrollTrigger.refresh();
-    }, 150);
+    }, section);
 
     let mouseX = 0;
     let mouseY = 0;
@@ -347,9 +343,8 @@ const SixRailsSection = () => {
     animate();
 
     return () => {
-      clearTimeout(timer);
       cancelAnimationFrame(frameId);
-      if (scrollPin) scrollPin.kill();
+      ctx.revert();
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('resize', onResize);
       renderer.dispose();
@@ -357,50 +352,53 @@ const SixRailsSection = () => {
   }, []);
 
   return (
-    <section className="rails-section" id="railsPin" ref={sectionRef}>
-      {/* Desktop par poora section grid banega; Mobile par pehle text upar aayega, phir neeche stage pin hogi */}
-      <div className="rails-left rails-text-block">
-        <p className="small-text">THE SIX RAILS</p>
-        <h2>
-          One<br />
-          Infrastructure. Six<br />
-          Strategic Rails.
-        </h2>
-        <p className="rails-desc">
-          Each rail solves a specific problem. Together, they give you complete control over healthcare.
-        </p>
-        <p className="rails-bold-text">
-          Right now rails feel like features. We turn them into decision tools.
-        </p>
+      
+    <div className="rails-pin-wrapper">
+      <section className="rails-section" id="railsPin" ref={sectionRef}>
+        <div className="rails-left rails-text-block">
+          <p className="small-text">THE SIX RAILS</p>
+          <h2>
+            One<br />
+            Infrastructure. Six<br />
+            Strategic Rails.
+          </h2>
+          <p className="rails-desc">
+            Each rail solves a specific problem. Together, they give you complete control over healthcare.
+          </p>
+          <p className="rails-bold-text">
+            Right now rails feel like features. We turn them into decision tools.
+          </p>
 
-        <div className="center-box">
-          <span className="small-text">CENTRAL</span>
-          <h3>AI Powered<br />Governance Engine</h3>
-          <p>Controls every transaction, every rule, every outcome.</p>
-        </div>
-      </div>
-
-      {/* Stage: Desktop par full screen layer, Mobile par text ke neeche pinned box */}
-      <div className="rails-stage" ref={stageRef}>
-        <canvas ref={canvasRef} className="rails-canvas" />
-
-        <div className="rails-stage-inner">
-          <div className="rails-middle"></div>
-
-          <div className="rails-right" ref={rightListRef} style={{ opacity: 0 }}>
-            {railsData.map((item) => (
-              <a className="rail-card" key={item.id} href={item.link}>
-                <div className="line"></div>
-                <div className="card-box">
-                  <p>{item.title}</p>
-                </div>
-              </a>
-            ))}
+          <div className="center-box">
+            <span className="small-text">CENTRAL</span>
+            <h3>AI Powered<br />Governance Engine</h3>
+            <p>Controls every transaction, every rule, every outcome.</p>
           </div>
         </div>
-      </div>
-    </section>
+
+        <div className="rails-stage" ref={stageRef}>
+          <canvas ref={canvasRef} className="rails-canvas" />
+
+          <div className="rails-stage-inner">
+            <div className="rails-middle"></div>
+
+            <div className="rails-right" ref={rightListRef} style={{ opacity: 0 }}>
+              {railsData.map((item) => (
+                <Link className="rail-card" key={item.id} to={item.link}>
+                  <div className="line"></div>
+                  <div className="card-box">
+                    <p>{item.title}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   );
+
+
 };
 
-export default SixRailsSection;
+export default TheSixRails;

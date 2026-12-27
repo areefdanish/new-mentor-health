@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import logo from '../assets/mentor-health-white.png';
 
 const Navbar = () => {
@@ -12,52 +13,57 @@ const Navbar = () => {
     }
   };
 
+  const closeMenu = () => {
+    setMenuOpen(false);
+    setOpenDropdown(null);
+  };
+
   return (
     <nav className={`nav ${menuOpen ? 'nav-open' : ''}`} aria-label="Main">
-      <link aria-label="Mentor Health" className="logo" to="/">
+      <Link aria-label="Mentor Health" className="logo" to="/" onClick={closeMenu}>
         <img src={logo} alt="Mentor Health" width="480" height="207" />
-      </link>
+      </Link>
 
       <ul className={`nav-links ${menuOpen ? 'active' : ''}`} id="navLinks">
         <li className={openDropdown === 'solutions' ? 'open' : ''}>
-          <a
-            href="/solution"
+          <Link
+            to="/solution"
             onClick={(e) => toggleDropdown('solutions', e)}
           >
             Solutions <span className="mobile-caret">▾</span>
-          </a>
+          </Link>
           <ul className="menu">
-            <li><Link to="/InsuranceRails">Insurance Rail</Link></li>
-            <li><a href="/rail-wallet-pool">Wallet-Based Pool Management</a></li>
-            <li><a href="/rail-reimbursement">Reimbursement Rail</a></li>
-            <li><a href="/rail-zero-budget">Zero Budget Corporate Access</a></li>
-            <li><a href="/rail-health-credit">Health Credit</a></li>
-            <li><a href="/rail-wellness">Wellness and Preventive Care</a></li>
-            <li><a href="/design-your-plan">Design Your Plan</a></li>
-            <li><a href="/calculator-insurance">Insurance Calculator</a></li>
+            <li><Link to="/InsuranceRails" onClick={closeMenu}>Insurance Rail</Link></li>
+            <li><Link to="/rail-wallet-pool" onClick={closeMenu}>Wallet-Based Pool Management</Link></li>
+            <li><Link to="/rail-reimbursement" onClick={closeMenu}>Reimbursement Rail</Link></li>
+            <li><Link to="/rail-zero-budget" onClick={closeMenu}>Zero Budget Corporate Access</Link></li>
+            <li><Link to="/rail-health-credit" onClick={closeMenu}>Health Credit</Link></li>
+            <li><Link to="/rail-wellness" onClick={closeMenu}>Wellness and Preventive Care</Link></li>
+            <li><Link to="/design-your-plan" onClick={closeMenu}>Design Your Plan</Link></li>
+            <li><Link to="/calculator-insurance" onClick={closeMenu}>Insurance Calculator</Link></li>
           </ul>
         </li>
 
         <li className={openDropdown === 'ai' ? 'open' : ''}>
-          <a href="/ai" onClick={(e) => toggleDropdown('ai', e)}>
+          <Link to="/ai" onClick={(e) => toggleDropdown('ai', e)}>
             AI <span className="mobile-caret">▾</span>
-          </a>
+          </Link>
           <ul className="menu">
-            <li><a href="/ai">Mentor AI</a></li>
-            <li><a href="/dexa">DEXA Use Cases</a></li>
+            <li><Link to="/ai" onClick={closeMenu}>Mentor AI</Link></li>
+            <li><Link to="/dexa" onClick={closeMenu}>DEXA Use Cases</Link></li>
           </ul>
         </li>
 
-        <li><a href="/problems">Problems We Solve</a></li>
-        <li><a href="/network">Our Network</a></li>
-        <li><a href="/resources">Resources</a></li>
-        <li><a href="/culture">Culture</a></li>
-        <li><a href="/about">About</a></li>
+        <li><Link to="/problems" onClick={closeMenu}>Problems We Solve</Link></li>
+        <li><Link to="/network" onClick={closeMenu}>Our Network</Link></li>
+        <li><Link to="/resources" onClick={closeMenu}>Resources</Link></li>
+        <li><Link to="/culture" onClick={closeMenu}>Culture</Link></li>
+        <li><Link to="/about" onClick={closeMenu}>About</Link></li>
 
         {/* Mobile Menu ke andar CTA Buttons */}
         <li className="mobile-nav-actions">
-          <a className="btn request-btn" href="/demo">Request Demo</a>
-          <a className="btn register-btn" href="/register">Register Company</a>
+          <Link className="btn request-btn" to="/demo" onClick={closeMenu}>Request Demo</Link>
+          <Link className="btn register-btn" to="/register" onClick={closeMenu}>Register Company</Link>
         </li>
       </ul>
 
@@ -77,12 +83,12 @@ const Navbar = () => {
           </span>
         </button>
 
-        <a className="btn request-btn desktop-only-btn" href="/demo">
+        <Link className="btn request-btn desktop-only-btn" to="/demo" onClick={closeMenu}>
           Request Demo
-        </a>
-        <a className="btn register-btn desktop-only-btn" href="/register">
+        </Link>
+        <Link className="btn register-btn desktop-only-btn" to="/register" onClick={closeMenu}>
           Register Company
-        </a>
+        </Link>
 
         <button
           className={`icon-btn burger ${menuOpen ? 'is-active' : ''}`}
