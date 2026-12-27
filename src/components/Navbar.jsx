@@ -14,9 +14,9 @@ const Navbar = () => {
 
   return (
     <nav className={`nav ${menuOpen ? 'nav-open' : ''}`} aria-label="Main">
-      <a aria-label="Mentor Health" className="logo" href="/">
+      <link aria-label="Mentor Health" className="logo" to="/">
         <img src={logo} alt="Mentor Health" width="480" height="207" />
-      </a>
+      </link>
 
       <ul className={`nav-links ${menuOpen ? 'active' : ''}`} id="navLinks">
         <li className={openDropdown === 'solutions' ? 'open' : ''}>
@@ -27,7 +27,7 @@ const Navbar = () => {
             Solutions <span className="mobile-caret">▾</span>
           </a>
           <ul className="menu">
-            <li><a href="/InsuranceRails">Insurance Rail</a></li>
+            <li><Link to="/InsuranceRails">Insurance Rail</Link></li>
             <li><a href="/rail-wallet-pool">Wallet-Based Pool Management</a></li>
             <li><a href="/rail-reimbursement">Reimbursement Rail</a></li>
             <li><a href="/rail-zero-budget">Zero Budget Corporate Access</a></li>
