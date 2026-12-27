@@ -25,7 +25,7 @@ const App = () => {
 
   return (
     <>
-      <ScrollManager/>
+      <ScrollMAnager/>
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<Home />} />
         <Route path="/InsuranceRails" element={<InsuranceRails />} />
