@@ -1535,6 +1535,8 @@ li.open>.menu {
   padding: 26px;
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
   display: flex;
+  justify-content: space-between;
+  height: 710px;
   flex-direction: column;
   gap: 18px;
 }
