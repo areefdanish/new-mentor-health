@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import emailjs from '@emailjs/browser';
 
 const railOptions = ['Insurance', 'Pool', 'Reimbursement', 'Hybrid'];
 
@@ -8,7 +9,14 @@ const GetInTouchSection = ({ defaultPurpose = 'register' }) => {
   const [purpose, setPurpose] = useState(defaultPurpose);
   const [selectedRails, setSelectedRails] = useState([]);
   const [validationError, setValidationError] = useState('');
-  const [showServerError, setShowServerError] = useState(false);
+  const [companyName, setCompanyName] = useState('')
+  const [contactPerson, setContactPerson] = useState('')
+  const [designation, setDesignation] = useState('')
+  const [email, setEmail] = useState('')
+  const [phone, setPhone] = useState('')
+  const [employeeCount, setEmployeeCount] = useState('')
+  const [city, setCity] = useState('')
+
 
   const [formData, setFormData] = useState({
     companyName: '',
@@ -26,15 +34,16 @@ const GetInTouchSection = ({ defaultPurpose = 'register' }) => {
   const handlePurposeChange = (newPurpose) => {
     setPurpose(newPurpose);
     setValidationError('');
-    setShowServerError(false);
+   
   };
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
     setValidationError('');
-    setShowServerError(false);
+    
+    
   };
-
+  
   const toggleRail = (rail) => {
     if (selectedRails.includes(rail)) {
       setSelectedRails(selectedRails.filter((item) => item !== rail));
@@ -42,16 +51,45 @@ const GetInTouchSection = ({ defaultPurpose = 'register' }) => {
       setSelectedRails([...selectedRails, rail]);
     }
   };
-
+  
   const handleSubmit = (e) => {
     e.preventDefault();
     setValidationError('');
-    setShowServerError(false);
+    const serviceId = "service_i25kztq"
+    const templateId = "template_mbabxgj"
+    const publicKey = "ztm_8ioFd7k061qjN"
+  
+    const templateParams = {
+      companyName: companyName,
+      contactPerson: contactPerson,
+      designation: designation,
+      email: email,
+      phone: phone,
+      employeeCount: employeeCount,
+      city: city
+    }
+  
+    emailjs.send(serviceId, templateId, templateParams, publicKey)
+    .then((response) => {
+      console.log("Email sent successfully", response);
+      setCompanyName('');
+      setContactPerson('')
+      setEmail('')
+      setDesignation('')
+      setPhone('')
+      setCity('')
+      setEmployeeCount('')
+    })
+    .catch((err)=>{
+      console.log("Email not sent", err);
+      
+    })
+    
 
     // Email format validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(formData.email.trim())) {
-      setValidationError('Please enter a valid verified email address (e.g. name@company.com).');
+      
       return;
     }
 
@@ -62,8 +100,8 @@ const GetInTouchSection = ({ defaultPurpose = 'register' }) => {
       return;
     }
 
-    // Valid inputs ke baad aage nahi jayega, screenshot wala error alert show karega
-    setShowServerError(true);
+
+   
   };
 
   return (
@@ -142,8 +180,8 @@ const GetInTouchSection = ({ defaultPurpose = 'register' }) => {
                       type="text"
                       name="companyName"
                       required
-                      value={formData.companyName}
-                      onChange={handleChange}
+                      value={companyName}
+                      onChange={(e) => setCompanyName(e.target.value)}
                       />
                   </div>
                   <div className="git-field">
@@ -152,8 +190,8 @@ const GetInTouchSection = ({ defaultPurpose = 'register' }) => {
                       type="text"
                       name="contactPerson"
                       required
-                      value={formData.contactPerson}
-                      onChange={handleChange}
+                      value={contactPerson}
+                      onChange={(e)=> setContactPerson(e.target.value)}
                       />
                   </div>
                 </div>
@@ -165,8 +203,8 @@ const GetInTouchSection = ({ defaultPurpose = 'register' }) => {
                       type="text"
                       name="designation"
                       required
-                      value={formData.designation}
-                      onChange={handleChange}
+                      value={designation}
+                      onChange={(e)=> setDesignation(e.target.value)}
                       />
                   </div>
                   <div className="git-field">
@@ -175,8 +213,8 @@ const GetInTouchSection = ({ defaultPurpose = 'register' }) => {
                       type="email"
                       name="email"
                       required
-                      value={formData.email}
-                      onChange={handleChange}
+                      value={email}
+                      onChange={(e)=> setEmail(e.target.value)}
                       />
                   </div>
                 </div>
@@ -188,8 +226,8 @@ const GetInTouchSection = ({ defaultPurpose = 'register' }) => {
                       type="tel"
                       name="phone"
                       required
-                      value={formData.phone}
-                      onChange={handleChange}
+                      value={phone}
+                      onChange={(e)=> setPhone(e.target.value)}
                       />
                   </div>
                   <div className="git-field">
@@ -198,8 +236,8 @@ const GetInTouchSection = ({ defaultPurpose = 'register' }) => {
                       type="number"
                       name="employeeCount"
                       required
-                      value={formData.employeeCount}
-                      onChange={handleChange}
+                      value={employeeCount}
+                      onChange={(e)=> setEmployeeCount(e.target.value)}
                       />
                   </div>
                 </div>
@@ -211,8 +249,8 @@ const GetInTouchSection = ({ defaultPurpose = 'register' }) => {
                       type="text"
                       name="city"
                       required
-                      value={formData.city}
-                      onChange={handleChange}
+                      value={city}
+                      onChange={(e)=> setCity(e.target.value)}
                       />
                   </div>
                   <div className="git-field">
@@ -236,12 +274,7 @@ const GetInTouchSection = ({ defaultPurpose = 'register' }) => {
                     <div className="git-error-box">{validationError}</div>
                 )}
 
-                {showServerError && (
-                    <div className="git-error-box">
-                    We could not send your request. Please try again, or email{' '}
-                    <b>corporatebusiness@thementorhealth.com</b>.
-                  </div>
-                )}
+                
 
                 <button type="submit" className="git-submit-btn">
                   Complete Registration
@@ -265,8 +298,8 @@ const GetInTouchSection = ({ defaultPurpose = 'register' }) => {
                       type="text"
                       name="companyName"
                       required
-                      value={formData.companyName}
-                      onChange={handleChange}
+                      value={companyName}
+                      onChange={(e)=> setCompanyName(e.target.value)}
                       />
                   </div>
                   <div className="git-field">
@@ -275,8 +308,8 @@ const GetInTouchSection = ({ defaultPurpose = 'register' }) => {
                       type="text"
                       name="contactPerson"
                       required
-                      value={formData.contactPerson}
-                      onChange={handleChange}
+                      value={contactPerson}
+                      onChange={(e)=> setContactPerson(e.target.value)}
                       />
                   </div>
                 </div>
@@ -288,8 +321,8 @@ const GetInTouchSection = ({ defaultPurpose = 'register' }) => {
                       type="email"
                       name="email"
                       required
-                      value={formData.email}
-                      onChange={handleChange}
+                      value={email}
+                      onChange={(e)=>setEmail(e.target.value)}
                       />
                   </div>
                   <div className="git-field">
@@ -298,8 +331,8 @@ const GetInTouchSection = ({ defaultPurpose = 'register' }) => {
                       type="tel"
                       name="phone"
                       required
-                      value={formData.phone}
-                      onChange={handleChange}
+                      value={phone}
+                      onChange={(e)=> setPhone(e.target.value)}
                       />
                   </div>
                 </div>
@@ -330,12 +363,7 @@ const GetInTouchSection = ({ defaultPurpose = 'register' }) => {
                     <div className="git-error-box">{validationError}</div>
                 )}
 
-                {showServerError && (
-                    <div className="git-error-box">
-                    We could not send your request. Please try again, or email{' '}
-                    <b>corporatebusiness@thementorhealth.com</b>.
-                  </div>
-                )}
+                
 
                 <button type="submit" className="git-submit-btn">
                   Request Live Demo
@@ -359,8 +387,8 @@ const GetInTouchSection = ({ defaultPurpose = 'register' }) => {
                       type="text"
                       name="companyName"
                       required
-                      value={formData.companyName}
-                      onChange={handleChange}
+                      value={companyName}
+                      onChange={(e)=> setCompanyName(e.target.value)}
                       />
                   </div>
                   <div className="git-field">
@@ -369,8 +397,8 @@ const GetInTouchSection = ({ defaultPurpose = 'register' }) => {
                       type="email"
                       name="email"
                       required
-                      value={formData.email}
-                      onChange={handleChange}
+                      value={email}
+                      onChange={(e)=> setEmail(e.target.value)}
                       />
                   </div>
                 </div>
@@ -382,8 +410,8 @@ const GetInTouchSection = ({ defaultPurpose = 'register' }) => {
                       type="tel"
                       name="phone"
                       required
-                      value={formData.phone}
-                      onChange={handleChange}
+                      value={phone}
+                      onChange={(e)=> setPhone(e.target.value)}
                       />
                   </div>
                   <div className="git-field">
@@ -392,8 +420,8 @@ const GetInTouchSection = ({ defaultPurpose = 'register' }) => {
                       type="number"
                       name="employeeCount"
                       required
-                      value={formData.employeeCount}
-                      onChange={handleChange}
+                      value={employeeCount}
+                      onChange={(e)=> setEmployeeCount(e.target.value)}
                     />
                   </div>
                 </div>
@@ -420,12 +448,7 @@ const GetInTouchSection = ({ defaultPurpose = 'register' }) => {
                     <div className="git-error-box">{validationError}</div>
                 )}
 
-                {showServerError && (
-                    <div className="git-error-box">
-                    We could not send your request. Please try again, or email{' '}
-                    <b>corporatebusiness@thementorhealth.com</b>.
-                  </div>
-                )}
+                
 
                 <button type="submit" className="git-submit-btn">
                   Request Formal Quote
