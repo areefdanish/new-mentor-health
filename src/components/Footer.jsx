@@ -1,5 +1,6 @@
 import React from 'react';
 import footerlogo from '../assets/mentor-health-white.png'
+import { Link } from 'react-router-dom';
 
 const Footer = () => {
   return (
@@ -23,12 +24,12 @@ const Footer = () => {
           <div className="footer-links-column">
             <h4>Solutions</h4>
             <ul>
-              <li><a href="/rail-insurance">Insurance Rail</a></li>
-              <li><a href="/rail-wallet-pool">Wallet Pool Management</a></li>
-              <li><a href="/rail-reimbursement">Reimbursement Rail</a></li>
-              <li><a href="/rail-zero-budget">Zero Budget Access</a></li>
-              <li><a href="/rail-health-credit">Health Credit Facility</a></li>
-              <li><a href="/rail-wellness">Wellness and Preventive</a></li>
+              <li><Link to="/InsuranceRails">Insurance Rail</Link></li>
+              <li><Link to="/rail-wallet-pool">Wallet Pool Management</Link></li>
+              <li><Link to="/rail-reimbursement">Reimbursement Rail</Link></li>
+              <li><Link to="/rail-zero-budget">Zero Budget Access</Link></li>
+              <li><Link to="/rail-health-credit">Health Credit Facility</Link></li>
+              <li><Link to="/rail-wellness">Wellness and Preventive</Link></li>
             </ul>
           </div>
 
@@ -36,10 +37,10 @@ const Footer = () => {
           <div className="footer-links-column">
             <h4>Calculators</h4>
             <ul>
-              <li><a href="/design-plan">Design Your Plan</a></li>
-              <li><a href="/calculator-quick">Quick Cost Estimator</a></li>
-              <li><a href="/calculator-advanced">Advanced Calculator</a></li>
-              <li><a href="/insurance-estimator">Insurance Premium Estimator</a></li>
+              <li><Link to="/design-plan">Design Your Plan</Link></li>
+              <li><Link to="/calculator-quick">Quick Cost Estimator</Link></li>
+              <li><Link to="/calculator-advanced">Advanced Calculator</Link></li>
+              <li><Link to="/insurance-estimator">Insurance Premium Estimator</Link></li>
             </ul>
           </div>
 
@@ -47,10 +48,10 @@ const Footer = () => {
           <div className="footer-links-column">
             <h4>Company</h4>
             <ul>
-              <li><a href="/about">About Us</a></li>
-              <li><a href="/contact">Contact</a></li>
-              <li><a href="/privacy-policy">Privacy Policy</a></li>
-              <li><a href="/terms-of-service">Terms of Service</a></li>
+              <li><Link to="/about">About Us</Link></li>
+              <li><Link to="/contact">Contact</Link></li>
+              <li><Link to="/privacy-policy">Privacy Policy</Link></li>
+              <li><Link to="/terms-of-service">Terms of Service</Link></li>
             </ul>
           </div>
         </div>
