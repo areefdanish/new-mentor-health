@@ -39,7 +39,7 @@ export default function Hero3D() {
     backGlowLight.position.set(2.5, 0, -6);
     scene.add(backGlowLight);
 
-    // Main box that holds everything together
+    // Main box jis mien sab honge
     const allObjects = new THREE.Group();
     allObjects.position.set(2.5, 0.1, 0);
     scene.add(allObjects);
