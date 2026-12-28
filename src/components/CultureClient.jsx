@@ -43,16 +43,16 @@ const CultureClient = () => {
 
           {/* Right Column */}
           <div className="cult-cli-right">
-            <h3 className="cult-cli-subhead">
+            <h3 className="closer">
               Our internal culture directly shapes client value.
             </h3>
-            <p className="cult-cli-desc">
+            <p className="hero-para2">
               Better culture creates better execution. Better execution creates
               better trust. Better trust creates long term partnerships.
             </p>
 
             <div className="cult-cli-flow-box">
-              <span className="cult-cli-label">THE CLIENT VALUE FLOW</span>
+              <span className="small-text">THE CLIENT VALUE FLOW</span>
 
               <div className="cult-cli-flow-row">
                 {valueFlowSteps.map((step, idx) => (

@@ -33,7 +33,7 @@ const AiManaual = () => {
             Intelligence
           </h2>
 
-          <p className="ai-man-desc">
+          <p className="hero-para2">
             This is what happens when intelligence is embedded into healthcare
             infrastructure. We turn complex variables into clear, actionable
             outcomes.
@@ -69,7 +69,7 @@ const AiManaual = () => {
               <span className="ai-man-label blue-label">
                 DEXA INTELLIGENCE LAYER
               </span>
-              <strong className="ai-man-big-text">Real-time</strong>
+              <strong className="closer">Real-time</strong>
             </div>
           </div>
 

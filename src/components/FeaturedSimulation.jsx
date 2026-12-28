@@ -83,7 +83,7 @@ const FeaturedSimulations = () => {
               className="dexa-sim-card"
             >
               <h3>{item.title}</h3>
-              <span className="dexa-sim-sub">{item.subtitle}</span>
+              <span className="live">{item.subtitle}</span>
             </div>
           ))}
         </div>
@@ -91,7 +91,7 @@ const FeaturedSimulations = () => {
         {/* Bottom Console Box */}
         <div className="dexa-sim-console">
           <span className="dexa-sim-label">INPUT</span>
-          <h3 className="dexa-sim-input-text">What needs my attention today?</h3>
+          <h2 >What needs my attention today?</h2>
 
           <span className="dexa-sim-label">DEXA THINKING PROCESS</span>
           <div className="dexa-sim-steps">

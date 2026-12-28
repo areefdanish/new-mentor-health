@@ -41,7 +41,7 @@ const NetworkRealTimeSection = () => {
           {tiersData.map((tier) => (
             <div
               key={tier.id}
-              className="net-rt-card"
+              className="card"
               onMouseMove={handleMouseMove}
             >
               <div className="net-rt-icon">
@@ -59,7 +59,7 @@ const NetworkRealTimeSection = () => {
             Strategically mapped healthcare nodes serving the Karachi
             metropolitan area with integrated digital ID verification.
           </p>
-          <span className="net-rt-status">
+          <span className="live">
             <span className="net-rt-dot"></span> NETWORK STATUS : LIVE &amp; ACTIVE
           </span>
         </div>

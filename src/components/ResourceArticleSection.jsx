@@ -79,24 +79,24 @@ const ResourceArticleSection = () => {
         {/* Conditional  */}
         {hasArticle && (
           <div className="res-art-content">
-            <p className="res-art-count">1 resource · All Topics</p>
+            <p className="res-art-topic-label">1 resource · All Topics</p>
 
             <div className="res-art-card" onMouseMove={handleMouseMove}>
               
               <div className="res-art-icon">
                 {/* Yahan apna Font Awesome icon daal dein */}
-                <FontAwesomeIcon icon={faNewspaper} style={{color: "rgb(240, 240, 240)",}} />
+                <FontAwesomeIcon className='i3d' icon={faNewspaper} style={{color: "rgb(240, 240, 240)",}} />
               </div>
 
               {/* Right Side: Article Details */}
               <div className="res-art-body">
-                <span className="res-art-meta">ARTICLE · SEP 30, 2026</span>
-                <h3>How to Reduce Corporate Healthcare Leakage</h3>
-                <p>
+                <span className="small-text">ARTICLE · SEP 30, 2026</span>
+                <h2>How to Reduce Corporate <br /> Healthcare Leakage</h2>
+                <p className='hero-para2'>
                   A practical framework to identify and reduce healthcare spend
                   leakage in employer-funded models.
                 </p>
-                <a href="/" className="res-art-btn">
+                <a href="/" className="register-btn article-btn">
                   READ ARTICLE
                 </a>
               </div>

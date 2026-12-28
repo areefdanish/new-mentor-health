@@ -71,8 +71,8 @@ const NetworkRegionSection = () => {
 
           {/* Right Side: Selected Region Panel */}
           <div className="net-reg-panel" key={currentRegion.id}>
-            <h3 className="net-reg-title">{currentRegion.name}</h3>
-            <span className="net-reg-label">REGIONAL SUPPORT</span>
+            <h2 >{currentRegion.name}</h2>
+            <span className="statement">REGIONAL SUPPORT</span>
             <p className="net-reg-desc">{currentRegion.desc}</p>
           </div>
         </div>

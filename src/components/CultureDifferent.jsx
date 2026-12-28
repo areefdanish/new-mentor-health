@@ -66,9 +66,9 @@ const CultureDifferent = () => {
 
             <div className="cult-diff-pillars-box">
               <span className="cult-diff-label">THREE CULTURE PILLARS</span>
-              <h4 className="cult-diff-pillars-title">
+              <h3 >
                 Value · Growth · AI First
-              </h4>
+              </h3>
               <span className="cult-diff-status">
                 <span className="cult-diff-dot"></span> OPERATIONAL STATUS · SYNCHRONIZED
               </span>

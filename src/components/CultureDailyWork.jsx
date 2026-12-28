@@ -71,11 +71,11 @@ const CultureDailyWork = () => {
           </h2>
         </div>
 
-        <div className="cult-dw-grid">
+        <div className="grid3">
           {dailyWorkCards.map((item, index) => (
             <div
               key={index}
-              className="cult-dw-card"
+              className="card"
               onMouseMove={handleMouseMove}
             >
               <div className="cult-dw-icon">

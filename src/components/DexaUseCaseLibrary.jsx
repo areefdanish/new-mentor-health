@@ -591,7 +591,7 @@ const DexaUseCaseLibrary = () => {
               <span className="dexa-lib-cat">{item.category}</span>
               <h3>{item.title}</h3>
               <p className="dexa-lib-desc">{item.desc}</p>
-              <span className="dexa-lib-outcome">{item.outcome}</span>
+              <span className="live">{item.outcome}</span>
             </div>
           ))}
         </div>
